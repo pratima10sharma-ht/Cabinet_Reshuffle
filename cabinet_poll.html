@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>LiveHindustan Poll — कैबिनेट फेरबदल</title>
+</head>
+<body>
+
+<section class="poll-widget" aria-labelledby="poll-heading">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+
+.poll-widget{
+    max-width:780px;
+    margin:30px auto;
+    padding:28px 20px;
+    background:#fff;
+    font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    border-radius:10px;
+    box-shadow:0 1px 6px rgba(0,0,0,.07);
+}
+
+.poll-widget h2{
+    font-size:32px;
+    line-height:1.4;
+    color:#1a1a2e;
+    font-weight:700;
+    margin-bottom:4px;
+}
+
+.poll-intro{
+    font-size:22px;
+    line-height:1.7;
+    color:#555;
+    margin-bottom:22px;
+}
+
+.poll-hint{
+    display:flex;
+    gap:50px;
+    align-items:center;
+    margin-top:8px;
+    font-size:16px;
+    font-weight:600;
+}
+
+.poll-hint .yes{ color:#22a348; }
+.poll-hint .no{ color:#c4122a; }
+
+/* --- Candidate Row --- */
+.candidate{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:20px 0;
+    border-bottom:1px solid #ececec;
+}
+
+.candidate:last-of-type{ border-bottom:none; }
+
+/* Photo - Circular Cutout */
+.photo-wrap{
+    width:140px;
+    height:140px;
+    flex-shrink:0;
+    background:transparent;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    font-weight:700;
+    color:#888;
+    overflow:hidden;
+    border-radius:50%;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+}
+
+.photo-wrap img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    border-radius:50%;
+}
+
+/* Right panel */
+.right-panel{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    min-width:0;
+}
+
+.info{
+    display:flex;
+    flex-direction:column;
+}
+
+.info .name{
+    font-size:30px;
+    font-weight:600;
+    color:#1a1a2e;
+    line-height:1.6;
+}
+
+.info .portfolio{
+    font-size:24px;
+    color:#555;
+    margin-top:1px;
+    margin-bottom:12px;
+}
+
+/* Poll buttons */
+.poll-actions{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.poll-actions label{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    padding:6px 16px;
+    border:1.5px solid #ddd;
+    border-radius:999px;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    background:#fff;
+    transition:all .2s ease;
+    user-select:none;
+}
+
+.poll-actions input{
+    display:none;
+}
+
+/* Result row */
+.vote-result{
+    margin-top:8px;
+    display:flex;
+    align-items: center;
+    justify-content: left; /* Centers the content block */
+    gap: 50px;               /* Perfectly distances the numbers under their respective buttons */
+    width: 100%;
+    font-size: 20px;
+    font-weight: 700;
+    color: #444;
+}
+
+.vote-result .yes-count,
+.vote-result .no-count{
+    width: 85px;             /* Matches the approximate width of the buttons above */
+    text-align: center;      /* Centers the numbers under the buttons */
+}
+
+.vote-result .pipe {
+    color: #999;
+    font-weight: 500;
+    font-size: 24px;             /* Increased from default/inherit to make it larger */
+    line-height: 1;              /* Prevents the larger font from pushing the row height */
+    margin-bottom: 2px;          /* Micro-adjustment to keep it optically centered vertically */
+}
+
+/* Yes */
+.poll-actions .yes-btn:hover{
+    border-color:#22a348;
+    color:#22a348;
+    background:#f0faf3;
+}
+
+.poll-actions .yes-btn input:checked + label{
+    background:#22a348;
+    color:#fff;
+    border-color:#22a348;
+}
+
+/* No */
+.poll-actions .no-btn:hover{
+    border-color:#c4122a;
+    color:#c4122a;
+    background:#fef0f0;
+}
+
+.poll-actions .no-btn input:checked + label{
+    background:#c4122a;
+    color:#fff;
+    border-color:#c4122a;
+}
+
+/* Responsive */
+@media(max-width:640px){
+    .poll-widget{ padding:20px 14px; }
+    .poll-widget h2{ font-size:20px; }
+    .candidate{ gap:14px; flex-wrap:wrap; }
+    .photo-wrap{ width:100px; height:100px; }
+    .right-panel{ padding:0; }
+    .info .name{ font-size:15px; }
+    .info .portfolio{ font-size:12px; margin-bottom:8px; }
+    .poll-actions label{ padding:5px 12px; font-size:12px; }
+    .vote-result{ font-size:13px; gap:10px; }
+    .vote-result .yes-count,
+    .vote-result .no-count{ min-width:34px; }
+}
+</style>
+
+<h2 id="poll-heading">कैबिनेट फेरबदल: किन मंत्रियों को बनाए रखना चाहिए ?</h2>
+
+<p class="poll-intro">
+केंद्र सरकार में संभावित फेरबदल की चर्चाओं के बीच अपनी राय दें।
+<br>
+<span class="poll-hint">
+    <span class="yes">👍 बनाए रखें</span>
+    <span class="no">👎 नहीं</span>
+</span>
+</p>
+
+<form>
+
+<div class="candidate" data-yes="0" data-no="0" data-selected="">
+    <div class="photo-wrap">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Ccircle cx='70' cy='70' r='70' fill='%23d4e6f1'/%3E%3Ctext x='70' y='80' text-anchor='middle' font-size='40' font-weight='700' fill='%23344e5c' font-family='Arial'%3Eरा%3C/text%3E%3C/svg%3E" alt="राजनाथ सिंह">
+    </div>
+    <div class="right-panel">
+        <div class="info">
+            <div class="name">राजनाथ सिंह</div>
+            <div class="portfolio">रक्षा मंत्री</div>
+        </div>
+        <div class="poll-actions">
+            <div class="yes-btn">
+                <input type="radio" id="r-yes" name="rajnath" value="yes">
+                <label for="r-yes">👍 बनाए रखें</label>
+            </div>
+            <div class="no-btn">
+                <input type="radio" id="r-no" name="rajnath" value="no">
+                <label for="r-no">👎 नहीं</label>
+            </div>
+        </div>
+        <div class="vote-result">
+            <span class="yes-count">0</span>
+            <span class="pipe">|</span>
+            <span class="no-count">0</span>
+        </div>
+    </div>
+</div>
+
+<div class="candidate" data-yes="0" data-no="0" data-selected="">
+    <div class="photo-wrap">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Ccircle cx='70' cy='70' r='70' fill='%23fce4ec'/%3E%3Ctext x='70' y='80' text-anchor='middle' font-size='40' font-weight='700' fill='%23882d4f' font-family='Arial'%3Eनि%3C/text%3E%3C/svg%3E" alt="निर्मला सीतारमण">
+    </div>
+    <div class="right-panel">
+        <div class="info">
+            <div class="name">निर्मला सीतारमण</div>
+            <div class="portfolio">वित्त मंत्री</div>
+        </div>
+        <div class="poll-actions">
+            <div class="yes-btn">
+                <input type="radio" id="n-yes" name="nirmala" value="yes">
+                <label for="n-yes">👍 बनाए रखें</label>
+            </div>
+            <div class="no-btn">
+                <input type="radio" id="n-no" name="nirmala" value="no">
+                <label for="n-no">👎 नहीं</label>
+            </div>
+        </div>
+        <div class="vote-result">
+            <span class="yes-count">0</span>
+            <span class="pipe">|</span>
+            <span class="no-count">0</span>
+        </div>
+    </div>
+</div>
+
+<div class="candidate" data-yes="0" data-no="0" data-selected="">
+    <div class="photo-wrap">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Ccircle cx='70' cy='70' r='70' fill='%23e8f5e9'/%3E%3Ctext x='70' y='80' text-anchor='middle' font-size='40' font-weight='700' fill='%232e7d32' font-family='Arial'%3Eज%3C/text%3E%3C/svg%3E" alt="एस. जयशंकर">
+    </div>
+    <div class="right-panel">
+        <div class="info">
+            <div class="name">एस. जयशंकर</div>
+            <div class="portfolio">विदेश मंत्री</div>
+        </div>
+        <div class="poll-actions">
+            <div class="yes-btn">
+                <input type="radio" id="j-yes" name="jaishankar" value="yes">
+                <label for="j-yes">👍 बनाए रखें</label>
+            </div>
+            <div class="no-btn">
+                <input type="radio" id="j-no" name="jaishankar" value="no">
+                <label for="j-no">👎 नहीं</label>
+            </div>
+        </div>
+        <div class="vote-result">
+            <span class="yes-count">0</span>
+            <span class="pipe">|</span>
+            <span class="no-count">0</span>
+        </div>
+    </div>
+</div>
+
+<div class="candidate" data-yes="0" data-no="0" data-selected="">
+    <div class="photo-wrap">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Ccircle cx='70' cy='70' r='70' fill='%23fff3e0'/%3E%3Ctext x='70' y='80' text-anchor='middle' font-size='40' font-weight='700' fill='%23a8640f' font-family='Arial'%3Eध%3C/text%3E%3C/svg%3E" alt="धर्मेंद्र प्रधान">
+    </div>
+    <div class="right-panel">
+        <div class="info">
+            <div class="name">धर्मेंद्र प्रधान</div>
+            <div class="portfolio">शिक्षा मंत्री</div>
+        </div>
+        <div class="poll-actions">
+            <div class="yes-btn">
+                <input type="radio" id="d-yes" name="dharmendra" value="yes">
+                <label for="d-yes">👍 बनाए रखें</label>
+            </div>
+            <div class="no-btn">
+                <input type="radio" id="d-no" name="dharmendra" value="no">
+                <label for="d-no">👎 नहीं</label>
+            </div>
+        </div>
+        <div class="vote-result">
+            <span class="yes-count">0</span>
+            <span class="pipe">|</span>
+            <span class="no-count">0</span>
+        </div>
+    </div>
+</div>
+
+<div class="candidate" data-yes="0" data-no="0" data-selected="">
+    <div class="photo-wrap">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Ccircle cx='70' cy='70' r='70' fill='%23e0f2fe'/%3E%3Ctext x='70' y='80' text-anchor='middle' font-size='40' font-weight='700' fill='%230364a6' font-family='Arial'%3Eनि%3C/text%3E%3C/svg%3E" alt="नितिन गडकरी">
+    </div>
+    <div class="right-panel">
+        <div class="info">
+            <div class="name">नितिन गडकरी</div>
+            <div class="portfolio">सड़क परिवहन एवं राजमार्ग मंत्री</div>
+        </div>
+        <div class="poll-actions">
+            <div class="yes-btn">
+                <input type="radio" id="g-yes" name="gadkari" value="yes">
+                <label for="g-yes">👍 बनाए रखें</label>
+            </div>
+            <div class="no-btn">
+                <input type="radio" id="g-no" name="gadkari" value="no">
+                <label for="g-no">👎 नहीं</label>
+            </div>
+        </div>
+        <div class="vote-result">
+            <span class="yes-count">0</span>
+            <span class="pipe">|</span>
+            <span class="no-count">0</span>
+        </div>
+    </div>
+</div>
+
+</form>
+</section>
+
+<script>
+document.querySelectorAll('.candidate').forEach(function(candidate){
+    const yesCountEl = candidate.querySelector('.yes-count');
+    const noCountEl = candidate.querySelector('.no-count');
+    const radios = candidate.querySelectorAll('input[type="radio"]');
+
+    let yesCount = parseInt(candidate.dataset.yes, 10);
+    let noCount = parseInt(candidate.dataset.no, 10);
+    let selected = candidate.dataset.selected || '';
+
+    radios.forEach(function(radio){
+        radio.addEventListener('change', function(){
+            const newValue = this.value;
+
+            if(selected === newValue){
+                return;
+            }
+
+            if(selected === 'yes'){
+                yesCount = Math.max(0, yesCount - 1);
+            }
+
+            if(selected === 'no'){
+                noCount = Math.max(0, noCount - 1);
+            }
+
+            if(newValue === 'yes'){
+                yesCount += 1;
+            }
+
+            if(newValue === 'no'){
+                noCount += 1;
+            }
+
+            selected = newValue;
+            candidate.dataset.selected = selected;
+
+            yesCountEl.textContent = yesCount;
+            noCountEl.textContent = noCount;
+        });
+    });
+});
+</script>
+
+</body>
+</html>
